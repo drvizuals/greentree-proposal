@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two AI Systems · Built for MMG</title>
+<meta name="description" content="A proposal for Majors Management Group. One system captures every brand opportunity. One creates them. Together they turn MMG's inbound into a compounding flywheel.">
+<meta property="og:title" content="Two AI Systems · Built for MMG">
+<meta property="og:description" content="drvizuals × Alberto — a two-system proposal for Majors Management Group.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0A0A0A;
+    --ink-soft: #1a1a1a;
+    --orange: #F15A22;
+    --orange-deep: #d94a15;
+    --cream: #FBF7F2;
+    --paper: #FFFFFF;
+    --gray-ink: #2A2A2A;
+    --gray: #666666;
+    --gray-light: #D8D8D8;
+    --gray-hair: #EAEAEA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  .display { font-family: 'Archivo Black', sans-serif; font-weight: 400; letter-spacing: -0.02em; line-height: 0.92; text-transform: uppercase; }
+  .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--orange); font-weight: 500; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .wrap-narrow { max-width: 980px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: var(--orange); width: 0%;
+    z-index: 100; transition: width 0.1s linear;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 18px 32px; display: flex; align-items: center;
+    justify-content: space-between;
+    background: rgba(251, 247, 242, 0.85); backdrop-filter: blur(18px);
+    z-index: 50; border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--gray-hair); }
+  nav .logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 14px; letter-spacing: 0.02em;
+  }
+  nav .logo span { color: var(--orange); }
+  nav .cta {
+    display: flex; gap: 12px; align-items: center;
+  }
+  nav .wa-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none; color: var(--ink);
+    padding: 10px 16px; border: 1px solid var(--ink);
+    transition: all 0.2s;
+  }
+  nav .wa-btn:hover { background: var(--ink); color: var(--cream); }
+  nav .wa-btn.primary { background: var(--ink); color: var(--cream); }
+  nav .wa-btn.primary:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+  @media (max-width: 700px) { nav .wa-btn:first-child { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh; padding: 140px 32px 80px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .hero .meta-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 40px;
+  }
+  .hero-title {
+    font-size: clamp(52px, 8.5vw, 128px);
+    line-height: 0.92;
+    margin: 40px 0 32px;
+  }
+  .hero-title .accent { color: var(--orange); display: block; }
+  .hero-sub {
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.4; max-width: 780px;
+    color: var(--gray-ink); font-weight: 400;
+    font-style: italic;
+  }
+  .hero-meta {
+    display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 40px;
+    padding-top: 60px; border-top: 1px solid var(--ink);
+    margin-top: 80px;
+  }
+  .hero-meta .cell .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 12px;
+  }
+  .hero-meta .cell .name { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+  .hero-meta .cell .detail { font-size: 14px; color: var(--gray); }
+  .hero-meta .cell .value { font-size: 18px; font-weight: 500; }
+  .hero-meta .cell .wa-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--orange); letter-spacing: 0.18em;
+    margin-top: 14px; margin-bottom: 6px;
+  }
+  .hero-meta .cell .wa-line {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--ink); margin-bottom: 3px;
+  }
+  .hero-meta .cell .wa-line a { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--gray-light); }
+  .hero-meta .cell .wa-line a:hover { border-color: var(--orange); color: var(--orange); }
+  @media (max-width: 900px) {
+    .hero-meta { grid-template-columns: 1fr 1fr; gap: 28px; }
+  }
+
+  /* ---------- BRAND MARQUEE ---------- */
+  .marquee {
+    background: var(--ink); color: var(--cream);
+    padding: 22px 0; overflow: hidden; position: relative;
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    animation: scroll 40s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  .marquee-track span {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px; letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+  .marquee-track .dot { color: var(--orange); }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 120px 0; position: relative; }
+  section.dark { background: var(--ink); color: var(--cream); }
+  section.orange { background: var(--orange); color: var(--ink); }
+  section.paper { background: var(--paper); }
+
+  .section-head { margin-bottom: 64px; }
+  .section-head .eyebrow { margin-bottom: 20px; }
+  .section-head h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(40px, 7vw, 88px);
+    line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase;
+  }
+  .section-head h2 .accent { color: var(--orange); }
+  section.dark .eyebrow { color: var(--orange); }
+
+  .lede {
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.4; max-width: 820px; margin-bottom: 40px;
+    font-weight: 400;
+  }
+  section.dark .lede { color: #d4cec6; }
+
+  /* ---------- PROBLEMS GRID ---------- */
+  .problems { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--gray-hair); }
+  .problem-card {
+    background: var(--cream); padding: 48px 40px; min-height: 360px;
+    display: flex; flex-direction: column;
+  }
+  .problem-card .num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 100px; line-height: 1; color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .problem-card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 32px; letter-spacing: -0.01em; margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .problem-card p { font-size: 17px; line-height: 1.6; color: var(--gray-ink); }
+  @media (max-width: 800px) {
+    .problems { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- FLYWHEEL BANNER ---------- */
+  .flywheel-banner {
+    background: var(--orange); color: var(--ink);
+    padding: 80px 0; margin: 0;
+  }
+  .flywheel-banner .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+    margin-bottom: 24px; display: block;
+  }
+  .flywheel-banner h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(36px, 5vw, 64px); line-height: 1; margin-bottom: 28px;
+    letter-spacing: -0.01em; text-transform: uppercase;
+  }
+  .flywheel-banner p {
+    font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; max-width: 900px;
+    font-weight: 400;
+  }
+
+  /* ---------- SERVICE CARDS ---------- */
+  .services { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  .service {
+    background: var(--paper); border: 1px solid var(--ink);
+    padding: 56px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px;
+    position: relative;
+  }
+  .service.dark-card { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .service .svc-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    letter-spacing: 0.24em; color: var(--orange); margin-bottom: 16px;
+    display: block;
+  }
+  .service h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(28px, 4vw, 48px); line-height: 0.95;
+    letter-spacing: -0.01em; text-transform: uppercase;
+  }
+  .service .tagline {
+    font-size: 18px; font-style: italic; line-height: 1.5;
+    margin-top: 20px; color: var(--gray-ink);
+  }
+  .service.dark-card .tagline { color: #b5afa8; }
+  .service ul { list-style: none; padding: 0; }
+  .service li {
+    padding: 16px 0; border-bottom: 1px solid var(--gray-hair);
+    display: flex; gap: 16px; align-items: flex-start;
+    font-size: 16px; line-height: 1.5;
+  }
+  .service.dark-card li { border-color: #2a2a2a; }
+  .service li::before {
+    content: "→"; color: var(--orange);
+    font-family: 'JetBrains Mono', monospace; flex-shrink: 0; padding-top: 2px;
+  }
+  @media (max-width: 900px) {
+    .service { grid-template-columns: 1fr; padding: 40px 32px; gap: 32px; }
+  }
+
+  /* ---------- FLOW TABLE ---------- */
+  .flow { border-top: 1px solid var(--ink); }
+  .flow-row {
+    display: grid; grid-template-columns: 80px 200px 1fr;
+    padding: 24px 0; border-bottom: 1px solid var(--gray-hair);
+    align-items: baseline; gap: 24px;
+  }
+  .flow-row .step {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 32px; color: var(--orange);
+  }
+  .flow-row .when {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px;
+    font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .flow-row .what { font-size: 17px; line-height: 1.5; color: var(--gray-ink); }
+  @media (max-width: 700px) {
+    .flow-row { grid-template-columns: 60px 1fr; }
+    .flow-row .when { grid-column: 1 / -1; }
+  }
+
+  /* ---------- MATH / ROI ---------- */
+  .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 80px; }
+  .roi-col h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 32px; line-height: 1; margin-bottom: 32px;
+    text-transform: uppercase; color: var(--orange);
+  }
+  .roi-line {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 24px; padding: 18px 0;
+    border-bottom: 1px solid #2a2a2a;
+    align-items: baseline;
+  }
+  .roi-line .k { font-size: 15px; color: #b5afa8; }
+  .roi-line .v {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 20px; color: var(--cream); text-align: right;
+  }
+  .roi-line .v.hero-n { color: var(--orange); font-size: 24px; }
+  .roi-note { font-size: 11px; color: var(--gray); margin-top: 4px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
+  @media (max-width: 800px) { .roi-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  .big-number {
+    padding: 48px 0; border-top: 2px solid var(--orange); border-bottom: 2px solid var(--orange);
+    margin: 48px 0; background: rgba(241, 90, 34, 0.05);
+    padding-left: 40px; padding-right: 40px;
+  }
+  .big-number .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 20px;
+  }
+  .big-number .n {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(44px, 7vw, 88px); line-height: 0.95;
+    color: var(--cream); margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .big-number .caption { color: #b5afa8; font-size: 16px; max-width: 700px; }
+
+  .flywheel-sum {
+    background: var(--orange); color: var(--ink);
+    padding: 56px 48px; margin-top: 80px;
+  }
+  .flywheel-sum .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .flywheel-sum .n {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(32px, 5vw, 56px); line-height: 1;
+    margin-bottom: 20px; letter-spacing: -0.01em;
+  }
+  .flywheel-sum p { font-size: 17px; line-height: 1.5; max-width: 720px; }
+
+  /* ---------- STACK TABLE ---------- */
+  .stack-block { margin-bottom: 48px; }
+  .stack-block h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px; text-transform: uppercase; color: var(--orange);
+    margin-bottom: 20px; letter-spacing: -0.005em;
+  }
+  .stack-row {
+    display: grid; grid-template-columns: 200px 1fr;
+    padding: 14px 0; border-bottom: 1px solid var(--gray-hair);
+    gap: 32px; font-size: 15px;
+  }
+  .stack-row .layer { font-weight: 600; }
+  .stack-row .tool { color: var(--gray-ink); }
+  @media (max-width: 700px) { .stack-row { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; } }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 0; border-top: 1px solid var(--ink); }
+  .tl-head { display: contents; }
+  .tl-head > div {
+    padding: 16px 20px; background: var(--ink); color: var(--cream);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .tl-row { display: contents; }
+  .tl-row > div {
+    padding: 24px 20px; border-bottom: 1px solid var(--gray-hair);
+    font-size: 15px; line-height: 1.5;
+  }
+  .tl-row .week {
+    background: var(--orange); color: var(--ink);
+    font-family: 'Archivo Black', sans-serif; font-size: 18px;
+    text-transform: uppercase; display: flex; align-items: center;
+  }
+  @media (max-width: 800px) {
+    .timeline { grid-template-columns: 1fr; }
+    .tl-head { display: none; }
+    .tl-row { display: block; margin-bottom: 24px; }
+    .tl-row > div { border: none; padding: 12px 0; }
+    .tl-row .week { padding: 12px 20px; }
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 20px; align-items: stretch; }
+  .price-card {
+    background: var(--paper); border: 1px solid var(--ink);
+    padding: 40px 32px; display: flex; flex-direction: column;
+    position: relative; transition: transform 0.3s;
+  }
+  .price-card:hover { transform: translateY(-4px); }
+  .price-card.featured { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+  .price-card .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 12px;
+  }
+  .price-card.featured .tag { color: var(--ink); font-weight: 700; }
+  .price-card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 26px; text-transform: uppercase;
+    margin-bottom: 20px; letter-spacing: -0.01em; line-height: 1;
+  }
+  .price-card .price {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(24px, 2.5vw, 32px); line-height: 1.1;
+    margin-bottom: 24px; letter-spacing: -0.01em;
+  }
+  .price-card .desc { font-size: 15px; line-height: 1.55; color: var(--gray-ink); margin-bottom: 28px; flex: 1; }
+  .price-card.featured .desc { color: var(--ink); }
+  .price-card .cta {
+    display: inline-block; padding: 14px 20px;
+    background: var(--ink); color: var(--cream);
+    text-decoration: none; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .price-card.featured .cta { background: var(--ink); color: var(--orange); }
+  .price-card .cta:hover { background: var(--orange); color: var(--ink); }
+  .price-card.featured .cta:hover { background: var(--cream); color: var(--ink); }
+
+  .featured-badge {
+    position: absolute; top: -12px; right: 24px;
+    background: var(--ink); color: var(--orange);
+    padding: 6px 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) { .pricing { grid-template-columns: 1fr; } }
+
+  .guarantee {
+    margin-top: 48px; padding: 32px; background: var(--cream);
+    border-left: 4px solid var(--orange);
+  }
+  .guarantee .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 12px;
+  }
+  .guarantee p { font-size: 16px; line-height: 1.55; color: var(--gray-ink); }
+
+  /* ---------- WHY US ---------- */
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--ink); }
+  .team-card { background: var(--cream); padding: 48px 40px; }
+  .team-card .tag {
+    font-family: 'Archivo Black', sans-serif; font-size: 14px;
+    color: var(--orange); letter-spacing: 0.05em; margin-bottom: 8px;
+  }
+  .team-card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 36px; text-transform: uppercase;
+    margin-bottom: 16px; letter-spacing: -0.01em; line-height: 1;
+  }
+  .team-card .role {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 24px;
+  }
+  .team-card p { font-size: 16px; line-height: 1.6; color: var(--gray-ink); }
+  @media (max-width: 800px) { .team { grid-template-columns: 1fr; } }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta {
+    background: var(--orange); color: var(--ink);
+    padding: 140px 32px; text-align: left;
+  }
+  .final-cta h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(40px, 7vw, 96px); line-height: 0.92;
+    text-transform: uppercase; letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+  .final-cta .contacts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    max-width: 800px;
+  }
+  .final-cta .contact {
+    padding: 24px 0; border-top: 1px solid var(--ink);
+  }
+  .final-cta .contact .name {
+    font-family: 'Archivo Black', sans-serif; font-size: 24px;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .final-cta .contact a {
+    font-family: 'JetBrains Mono', monospace; font-size: 16px;
+    color: var(--ink); text-decoration: none;
+    display: inline-block; padding: 8px 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .final-cta .contact a:hover { background: var(--ink); color: var(--orange); border-bottom: 1px solid var(--ink); padding: 8px 12px; }
+  .final-cta .contact .channel {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.6; margin-bottom: 8px;
+  }
+  @media (max-width: 700px) { .final-cta .contacts { grid-template-columns: 1fr; } }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--ink); color: var(--cream);
+    padding: 40px 32px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.1em;
+  }
+  footer .left { opacity: 0.6; }
+  footer .right { display: flex; gap: 24px; }
+  footer a { color: var(--orange); text-decoration: none; }
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .fab {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--ink); color: var(--cream);
+    padding: 14px 22px; border-radius: 0;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    z-index: 40;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .fab:hover { background: var(--orange); color: var(--ink); transform: translateY(-2px); }
+  .fab .dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @media (max-width: 600px) { .fab { padding: 12px 16px; font-size: 10px; bottom: 16px; right: 16px; } }
+
+  /* ---------- REVEAL ANIMATIONS ---------- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- UTIL ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; gap: 32px; } }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">drvizuals<span> × </span>alberto</div>
+  <div class="cta">
+    <a class="wa-btn" href="https://wa.me/14386307806?text=Hi%20Dani%20—%20about%20the%20MMG%20proposal" target="_blank">Dani WhatsApp</a>
+    <a class="wa-btn primary" href="https://wa.me/17863900074?text=Hi%20Alberto%20—%20about%20the%20MMG%20proposal" target="_blank">Alberto WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap" style="width: 100%;">
+    <div class="meta-top">
+      <span class="eyebrow">Proposal — Confidential</span>
+      <span class="eyebrow" style="color: var(--gray);">MMG × drvizuals × Alberto</span>
+    </div>
+    <h1 class="hero-title">
+      Two AI<br><span class="accent">Systems.</span>
+    </h1>
+    <p class="hero-sub">One captures every brand opportunity. One creates them. Together they turn MMG's inbound from a reactive inbox into a compounding flywheel.</p>
+
+    <div class="hero-meta">
+      <div class="cell">
+        <div class="label">Prepared For</div>
+        <div class="name">Marcus Majors</div>
+        <div class="detail">Founder &amp; CEO</div>
+        <div class="detail">Majors Management Group</div>
+      </div>
+      <div class="cell">
+        <div class="label">Prepared By</div>
+        <div class="name">drvizuals × Alberto</div>
+        <div class="detail">Content + AI Systems</div>
+        <div class="wa-label">WhatsApp</div>
+        <div class="wa-line">Dani · <a href="https://wa.me/14386307806" target="_blank">+1 438 630 7806</a></div>
+        <div class="wa-line">Alberto · <a href="https://wa.me/17863900074" target="_blank">+1 786 390 0074</a></div>
+      </div>
+      <div class="cell">
+        <div class="label">Date</div>
+        <div class="value">April 2026</div>
+      </div>
+      <div class="cell">
+        <div class="label">Valid</div>
+        <div class="value">15 days</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- BRAND MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>NIKE</span><span class="dot">●</span><span>JORDAN</span><span class="dot">●</span><span>BACARDI</span><span class="dot">●</span><span>F1</span><span class="dot">●</span><span>NBA</span><span class="dot">●</span><span>RÉMY MARTIN</span><span class="dot">●</span><span>AMAZON MUSIC</span><span class="dot">●</span><span>CHASE</span><span class="dot">●</span><span>CROCS</span><span class="dot">●</span><span>UGG</span><span class="dot">●</span><span>HERSHEY'S</span><span class="dot">●</span><span>CASAMIGOS</span><span class="dot">●</span><span>DON JULIO</span><span class="dot">●</span>
+    <span>NIKE</span><span class="dot">●</span><span>JORDAN</span><span class="dot">●</span><span>BACARDI</span><span class="dot">●</span><span>F1</span><span class="dot">●</span><span>NBA</span><span class="dot">●</span><span>RÉMY MARTIN</span><span class="dot">●</span><span>AMAZON MUSIC</span><span class="dot">●</span><span>CHASE</span><span class="dot">●</span><span>CROCS</span><span class="dot">●</span><span>UGG</span><span class="dot">●</span><span>HERSHEY'S</span><span class="dot">●</span><span>CASAMIGOS</span><span class="dot">●</span><span>DON JULIO</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- 01 OPPORTUNITY -->
+<section id="opportunity" class="paper">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">01 — The Opportunity</div>
+      <h2>Two problems.<br>One <span class="accent">flywheel.</span></h2>
+    </div>
+    <p class="lede">MMG has built something rare: 425+ brand partnerships, 200+ creators, and a client list that reads like culture itself. At that altitude, the bottleneck is never talent or credibility. It's two things.</p>
+
+    <div class="problems">
+      <div class="problem-card">
+        <div class="num">01</div>
+        <h3>Inbound leaks.</h3>
+        <p>When a brand reaches out — info@, IG DM, referral, beacons.ai — the campaign often has a deck, timeline, and budget ready to spend. The agency that replies first wins the brief. Hours of lag and inconsistent follow-up are costing MMG deals that are already qualified.</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">02</div>
+        <h3>Under-leveraged story.</h3>
+        <p>425 case studies. Two magnetic founders. A front-row seat to culture. But the content output doesn't match the body of work. Marcus and Jessie are too busy running campaigns to film daily. Inbound depends on referrals instead of compounding reach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLYWHEEL BANNER -->
+<div class="flywheel-banner">
+  <div class="wrap reveal">
+    <span class="label">The Flywheel</span>
+    <h3>Solve them separately,<br>you get two useful tools.<br>Solve them together,<br>they compound.</h3>
+    <p>More founder-led content → more inbound attention → more brand inquiries → the agent captures, qualifies, and closes them → more campaigns → more case studies to fuel the next round of content. That's the system.</p>
+  </div>
+</div>
+
+<!-- 02 SERVICES -->
+<section id="services" class="paper">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">02 — The Two Services</div>
+      <h2>What we're <span class="accent">building.</span></h2>
+    </div>
+
+    <div class="services">
+
+      <!-- Service 1 -->
+      <div class="service dark-card">
+        <div>
+          <span class="svc-num">SERVICE ONE</span>
+          <h3>The MMG<br>Partnership Agent</h3>
+          <p class="tagline">A 24/7 AI system that watches every inbound channel and closes the loop on every inquiry.</p>
+        </div>
+        <ul>
+          <li>Monitors info@ inbox, IG DMs, contact form, and beacons.ai submissions — replies in under 2 minutes, 24/7, in MMG's voice.</li>
+          <li>Qualifies every inquiry: brand legitimacy, budget range, timeline, creative fit. Scores Hot / Warm / Cold.</li>
+          <li>Matches briefs to the roster — returns 3–5 ranked creator recommendations with reasoning.</li>
+          <li>Runs multi-touch follow-up sequences (email + SMS) until a human decision is made.</li>
+          <li>Drops pre-call briefs in Slack 30 minutes before every discovery call.</li>
+          <li>Logs everything in CRM so nothing lives only in someone's head.</li>
+        </ul>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service">
+        <div>
+          <span class="svc-num">SERVICE TWO</span>
+          <h3>The MMG<br>Content Engine</h3>
+          <p class="tagline">30+ founder-led short-form videos per month — AI avatars of Marcus and Jessie, scripts in MMG voice, paired with campaign b-roll.</p>
+        </div>
+        <ul>
+          <li>30+ reels per month across Instagram, TikTok, and LinkedIn — roughly one per day.</li>
+          <li>AI clones of Marcus and Jessie (or custom cultural avatars) so content carries founder authority without eating founder time.</li>
+          <li>Scripts in MMG voice — culture-first, direct — pulled from your actual case studies: Ric Wilson × Rémy Martin, Peggy Gou × Don Julio, Casamigos, Dallas Football Warehouse, Dani &amp; Dannah, Stephen Curry × Rakuten.</li>
+          <li>B-roll sourced from MMG's campaign archive + licensed stock — every reel looks like it came from inside the building.</li>
+          <li>Hook-driven structure, captions, pacing, and thumbnail strategy optimized for each platform.</li>
+          <li>Posting calendar + distribution strategy — or we schedule and post directly.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 03 HOW IT WORKS -->
+<section id="how" class="paper" style="background: var(--cream);">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">03 — How It Works</div>
+      <h2>The agent,<br><span class="accent">in motion.</span></h2>
+    </div>
+    <p class="lede">A brand DMs MMG on Instagram at 11:42 PM about a summer campaign. Here's what happens next.</p>
+
+    <div class="flow">
+      <div class="flow-row"><div class="step">01</div><div class="when">T + 0</div><div class="what">Inquiry lands in IG DMs. Agent reads and responds in under 90 seconds, on-brand.</div></div>
+      <div class="flow-row"><div class="step">02</div><div class="when">T + 2 min</div><div class="what">Agent qualifies conversationally — brand, goal, timeline, budget.</div></div>
+      <div class="flow-row"><div class="step">03</div><div class="when">T + 8 min</div><div class="what">Lead scored HOT. Slack alert to Marcus and Jessie. Calendly link sent to the brand.</div></div>
+      <div class="flow-row"><div class="step">04</div><div class="when">T + 12 min</div><div class="what">Agent queries the roster, returns 5 matched creators with reasoning. Logs to CRM.</div></div>
+      <div class="flow-row"><div class="step">05</div><div class="when">Next morning</div><div class="what">Pre-call brief in Slack 30 minutes before discovery call — brand research, angles, objection prep.</div></div>
+      <div class="flow-row"><div class="step">06</div><div class="when">If no reply</div><div class="what">Automated 6-touch sequence across email + SMS over 21 days. Stops on reply.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE MATH -->
+<section id="math" class="dark">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">04 — The Math</div>
+      <h2>What this <span class="accent">returns.</span></h2>
+    </div>
+    <p class="lede">Numbers below are conservative, built from public benchmarks — HBR lead-response data, industry creator-agency fee ranges, comparable production costs. MMG's actual numbers will be higher due to brand tier.</p>
+
+    <div class="roi-grid">
+      <div class="roi-col">
+        <h3>Service 1 — The Agent</h3>
+        <div class="roi-line"><div><div class="k">Estimated inbound / month</div><div class="roi-note">Conservative for MMG's tier</div></div><div class="v">~40</div></div>
+        <div class="roi-line"><div><div class="k">Close rate today</div><div class="roi-note">Industry avg without fast response</div></div><div class="v">~5%</div></div>
+        <div class="roi-line"><div><div class="k">Close rate with agent</div><div class="roi-note">HBR: 100× higher qualification &lt;5 min</div></div><div class="v">~8–10%</div></div>
+        <div class="roi-line"><div><div class="k">Net additional campaigns / mo</div><div class="roi-note">Using the midpoint</div></div><div class="v">+1–2</div></div>
+        <div class="roi-line"><div><div class="k">Conservative MMG fee / campaign</div><div class="roi-note">Well below MMG's ceiling</div></div><div class="v">$25K</div></div>
+        <div class="roi-line"><div><div class="k">Additional revenue, year one</div><div class="roi-note">1 extra campaign × $25K × 12 mo</div></div><div class="v hero-n">~$300K</div></div>
+        <div class="roi-line"><div><div class="k">Annual cost (Option A full)</div><div class="roi-note">$6,500 setup + $21K retainer</div></div><div class="v">$27.5K</div></div>
+      </div>
+
+      <div class="roi-col">
+        <h3>Service 2 — The Content Engine</h3>
+        <div class="roi-line"><div><div class="k">Reels produced / year</div><div class="roi-note">30 × 12 months</div></div><div class="v">360+</div></div>
+        <div class="roi-line"><div><div class="k">Equivalent cost at an agency</div><div class="roi-note">Founder-led short-form rate</div></div><div class="v">$300–$750/ea</div></div>
+        <div class="roi-line"><div><div class="k">Annual cost at an agency</div><div class="roi-note">If MMG matched this volume elsewhere</div></div><div class="v">$108K–$270K</div></div>
+        <div class="roi-line"><div><div class="k">Our annual cost</div><div class="roi-note">$1,500 setup + $54K retainer</div></div><div class="v">$55.5K</div></div>
+        <div class="roi-line"><div><div class="k">Estimated reach / year</div><div class="roi-note">360 reels × 8K avg views</div></div><div class="v">2.9M+</div></div>
+        <div class="roi-line"><div><div class="k">Inbound DMs generated</div><div class="roi-note">0.1–0.2% DM rate benchmark</div></div><div class="v">~30–60</div></div>
+        <div class="roi-line"><div><div class="k">Revenue at 20% close × $25K</div><div class="roi-note">Before flywheel lift</div></div><div class="v hero-n">$150K–$300K</div></div>
+      </div>
+    </div>
+
+    <div class="big-number">
+      <div class="label">Service 1 — Year One Net ROI</div>
+      <div class="n">10.9× return. Payback ~35 days.</div>
+      <p class="caption">At the conservative case. One additional mid-sized campaign pays for the full year.</p>
+    </div>
+
+    <div class="big-number">
+      <div class="label">Service 2 — Year One Net</div>
+      <div class="n">$50K–$215K saved. $150K–$300K gained.</div>
+      <p class="caption">Pure production savings vs. a traditional shop, plus attributable revenue from inbound. Founder brand equity is compound on top.</p>
+    </div>
+
+    <div class="flywheel-sum">
+      <div class="label">Option C — Combined Year One</div>
+      <div class="n">$66K → $450K–$600K<br>attributable revenue</div>
+      <p>Cost of the Flywheel bundle vs. conservative revenue attributable to it. Payback inside Q1. Every month after is compound.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 STACK -->
+<section id="stack" class="paper">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">05 — What It's Built On</div>
+      <h2>Stack &amp;<br><span class="accent">integrations.</span></h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="stack-block">
+        <h3>Service 1 — The Agent</h3>
+        <div class="stack-row"><div class="layer">Reasoning</div><div class="tool">Claude (Anthropic API) — qualification, matching, message drafting</div></div>
+        <div class="stack-row"><div class="layer">Orchestration</div><div class="tool">n8n (self-hosted)</div></div>
+        <div class="stack-row"><div class="layer">Inbound</div><div class="tool">Gmail API, Instagram Graph, Calendly, web form</div></div>
+        <div class="stack-row"><div class="layer">Outbound</div><div class="tool">Gmail + Twilio (SMS)</div></div>
+        <div class="stack-row"><div class="layer">Roster + pipeline</div><div class="tool">Airtable (migratable to HubSpot)</div></div>
+        <div class="stack-row"><div class="layer">Team alerts</div><div class="tool">Slack — hot-lead pings + briefs</div></div>
+        <div class="stack-row"><div class="layer">Brand research</div><div class="tool">Firecrawl / Exa — auto-research on every inbound</div></div>
+      </div>
+      <div class="stack-block">
+        <h3>Service 2 — The Content Engine</h3>
+        <div class="stack-row"><div class="layer">AI avatars</div><div class="tool">HeyGen / Captions AI Edge — founder clones or custom avatars</div></div>
+        <div class="stack-row"><div class="layer">Voice</div><div class="tool">ElevenLabs — trained on Marcus / Jessie samples</div></div>
+        <div class="stack-row"><div class="layer">Scripts</div><div class="tool">Claude — drafted in MMG voice, reviewed weekly</div></div>
+        <div class="stack-row"><div class="layer">Editing</div><div class="tool">CapCut + DaVinci — captions, pacing, hooks</div></div>
+        <div class="stack-row"><div class="layer">B-roll</div><div class="tool">MMG campaign archive + Pexels / Envato</div></div>
+        <div class="stack-row"><div class="layer">Scheduling</div><div class="tool">Buffer / Metricool across IG, TikTok, LinkedIn</div></div>
+        <div class="stack-row"><div class="layer">Reporting</div><div class="tool">Weekly performance digest in Slack</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 TIMELINE -->
+<section id="timeline" class="paper" style="background: var(--cream);">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">06 — Timeline</div>
+      <h2>30 days to<br>both systems <span class="accent">live.</span></h2>
+    </div>
+    <p class="lede">Both services kick off on Day 1 and run as parallel tracks.</p>
+
+    <div class="timeline">
+      <div class="tl-head">
+        <div>Week</div>
+        <div>Agent Track</div>
+        <div>Content Track</div>
+      </div>
+      <div class="tl-row">
+        <div class="week">Week 1</div>
+        <div>Discovery, roster audit, voice calibration, qualification rules defined with Marcus.</div>
+        <div>Avatar training with Marcus + Jessie, voice cloning, content pillars locked, first 10 scripts drafted.</div>
+      </div>
+      <div class="tl-row">
+        <div class="week">Week 2</div>
+        <div>Build intake + qualification. Connect Gmail, IG, Calendly. First shadow test.</div>
+        <div>First 10 reels in production. Visual style and hook formulas finalized.</div>
+      </div>
+      <div class="tl-row">
+        <div class="week">Week 3</div>
+        <div>Build follow-up engine + talent matching. Launch Slack alerts and pre-call briefs.</div>
+        <div>First 10 reels go live. Next 10 in production. Posting schedule active.</div>
+      </div>
+      <div class="tl-row">
+        <div class="week">Week 4</div>
+        <div>Go live on all channels. Daily monitoring. Voice and scoring tuning.</div>
+        <div>30 reels shipped. Weekly rhythm established — 7–8 drops per week ongoing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 INVESTMENT -->
+<section id="pricing" class="paper">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">07 — Investment</div>
+      <h2>Three ways<br>to <span class="accent">move forward.</span></h2>
+    </div>
+    <p class="lede">Pick one service to start, or run them as the flywheel they're designed to be.</p>
+
+    <div class="pricing">
+
+      <div class="price-card">
+        <div class="tag">Option A</div>
+        <h3>The Agent</h3>
+        <div class="price">$6,500 setup<br>+ $1,750 / mo</div>
+        <p class="desc">Full intake, qualification, roster matching, follow-up, pre-call briefs, and CRM sync. Retainer covers hosting, model usage, monitoring, and 2 iteration cycles per month. 30-day pilot available at $3,500 to validate first.</p>
+        <a class="cta" href="https://wa.me/14386307806?text=Marcus%20here%20—%20let's%20talk%20Option%20A" target="_blank">Start with the Agent</a>
+      </div>
+
+      <div class="price-card">
+        <div class="tag">Option B</div>
+        <h3>The Content Engine</h3>
+        <div class="price">$1,500 setup<br>+ $4,500 / mo</div>
+        <p class="desc">30+ founder-led short-form videos per month across IG, TikTok, LinkedIn. Setup covers avatar training, voice cloning, and content pillar development. Monthly covers scripts, production, editing, captions, scheduling, reporting.</p>
+        <a class="cta" href="https://wa.me/14386307806?text=Marcus%20here%20—%20let's%20talk%20Option%20B" target="_blank">Start with Content</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="featured-badge">Recommended</div>
+        <div class="tag">Option C — The Flywheel</div>
+        <h3>Both Systems</h3>
+        <div class="price">$7,500 setup<br>+ $5,500 / mo</div>
+        <p class="desc">Both services running in parallel from Day 1. Bundled pricing saves $500 setup and $750/month versus running them separately — roughly $9,500 back in MMG's pocket over year one. Content creates the inbound, the agent closes it.</p>
+        <a class="cta" href="https://wa.me/14386307806?text=Marcus%20here%20—%20let's%20lock%20Option%20C" target="_blank">Lock the Flywheel</a>
+      </div>
+
+    </div>
+
+    <div class="guarantee">
+      <div class="label">Performance Guarantee</div>
+      <p>Agent: if by Day 60 it isn't responding to inbound in under 5 minutes with 100% follow-up coverage, setup is refunded. Content: if we don't ship at least 30 approved reels per month, that month is credited. Month-to-month. No lock-in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 WHY US -->
+<section id="team" class="paper" style="background: var(--cream);">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">08 — Why Us</div>
+      <h2>drvizuals <span class="accent">×</span> Alberto.</h2>
+    </div>
+    <p class="lede">Most AI shops sell automation that sounds like a robot and converts like one. Most content shops don't know how to build software. We do both — and the two halves of this proposal were designed to be built by the same team.</p>
+
+    <div class="team">
+      <div class="team-card">
+        <div class="tag">DRVIZUALS</div>
+        <h3>Dani</h3>
+        <div class="role">Content · Voice · Creator Economy</div>
+        <p>Photographer and filmmaker building content engines that turn attention into qualified leads. Lives inside the same world MMG operates in — creators, brands, culture. Owns the creative layer: voice calibration for the agent, script direction and visual style for every reel, and the taste that keeps both systems feeling like MMG, not like a SaaS tool.</p>
+      </div>
+      <div class="team-card">
+        <div class="tag">ALBERTO</div>
+        <h3>Alberto</h3>
+        <div class="role">AI Systems · Agent Architecture</div>
+        <p>AI builder specialized in production-grade agent systems — Claude API, n8n orchestration, CRM and messaging integrations, avatar and voice-clone pipelines. Owns the engineering: intake, matching logic, follow-up sequences, content automation, monitoring, and the reliability that turns prototypes into business-critical infrastructure.</p>
+      </div>
+    </div>
+
+    <p class="lede" style="margin-top:48px; font-style: italic; color: var(--gray-ink);">The result: systems that write like MMG because Dani calibrated the voice, and run like enterprise software because Alberto built the stack. Neither half works without the other.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="color: var(--ink); font-weight: 700;">09 — Next Steps</div>
+    <h2>Let's build<br>the system behind<br>the campaigns.</h2>
+    <div class="contacts">
+      <div class="contact">
+        <div class="channel">WhatsApp · Dani</div>
+        <div class="name">drvizuals</div>
+        <a href="https://wa.me/14386307806?text=Marcus%20here%20—%20about%20the%20MMG%20proposal" target="_blank">+1 438 630 7806</a>
+      </div>
+      <div class="contact">
+        <div class="channel">WhatsApp · Alberto</div>
+        <div class="name">AI Systems</div>
+        <a href="https://wa.me/17863900074?text=Marcus%20here%20—%20about%20the%20MMG%20proposal" target="_blank">+1 786 390 0074</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="left">© 2026 drvizuals × Alberto · Proposal for Majors Management Group</div>
+  <div class="right">
+    <a href="https://wa.me/14386307806" target="_blank">Dani</a>
+    <a href="https://wa.me/17863900074" target="_blank">Alberto</a>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="fab" href="https://wa.me/14386307806?text=Hi%20Dani%20—%20about%20the%20MMG%20proposal" target="_blank">
+  <span class="dot"></span>
+  <span>Message us</span>
+</a>
+
+<script>
+  // Scroll progress
+  const progress = document.getElementById('progress');
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+    if (h.scrollTop > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
